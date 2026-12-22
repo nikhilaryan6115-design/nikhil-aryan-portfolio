@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil Aryan | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Nikhil.</div>
+        <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="greeting">Hi, It's Nikhil</p>
+            <h1>I'm a <span class="typewriter-text"></span></h1>
+            <p class="hero-desc">
+                First-year CS undergrad using Python and AI tools to build prototypes, developer utilities, and data
+                pipelines.
+            </p>
+
+            <!-- SOCIAL LINKS -->
+            <div class="social-icons">
+                <a href="https://github.com/nikhilaryan6115-design" target="_blank" class="social-btn">GitHub</a>
+                <a href="https://www.linkedin.com/in/nikhil-aryan-3ab8a7414/" target="_blank"
+                    class="social-btn">LinkedIn</a>
+            </div>
+
+            <div class="hero-actions">
+                <a href="mailto:nikhilaryan6115@gmail.com" class="btn-primary">Hire me</a>
+                <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">Resume ↗</a>
+            </div>
+        </div>
+
+        <!-- F1 CIRCUIT ANIMATION -->
+        <div class="hero-track" aria-hidden="true">
+            <div class="track-hud">
+                <span class="track-hud-label">LAP TELEMETRY</span>
+                <div class="start-lights">
+                    <span class="start-light light-1"></span>
+                    <span class="start-light light-2"></span>
+                    <span class="start-light light-3"></span>
+                    <span class="start-light light-4"></span>
+                    <span class="start-light light-5"></span>
+                </div>
+            </div>
+
+            <svg class="f1-circuit" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet"
+                xmlns="http://www.w3.org/2000/svg" fill="none">
+                <defs>
+                    <path id="gp-track-path" pathLength="1000"
+                        d="M 255 340 L 420 340 C 505 340 565 305 565 245 C 565 205 495 215 475 180 C 455 145 535 145 520 100 C 505 60 445 62 390 68 L 240 84 C 145 94 75 115 75 172 C 75 218 135 232 195 215 C 245 200 285 220 265 258 C 248 290 190 262 145 272 C 95 283 80 340 130 340 L 255 340 Z" />
+
+                    <filter id="glow-red" x="-40%" y="-40%" width="180%" height="180%">
+                        <feGaussianBlur stdDeviation="4.5" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+
+                    <filter id="glow-green" x="-40%" y="-40%" width="180%" height="180%">
+                        <feGaussianBlur stdDeviation="4" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+
+                    <pattern id="telemetry-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148, 163, 184, 0.05)" stroke-width="1" />
+                    </pattern>
+
+                    <pattern id="checkered-sf" width="6" height="6" patternUnits="userSpaceOnUse">
+                        <rect width="3" height="3" fill="#f8fafc" />
+                        <rect x="3" y="3" width="3" height="3" fill="#f8fafc" />
+                        <rect x="3" width="3" height="3" fill="#08080a" />
+                        <rect y="3" width="3" height="3" fill="#08080a" />
+                    </pattern>
+                </defs>
+
+                <!-- Subtle telemetry grid backdrop -->
+                <rect width="640" height="400" fill="url(#telemetry-grid)" />
+
+                <!-- Subtle corner kerbs (Red & White) -->
+                <path d="M 420 340 C 505 340 565 305 565 245" stroke="#ff1801" stroke-width="28"
+                    stroke-dasharray="7 7" opacity="0.65" stroke-linecap="butt" />
+                <path d="M 420 340 C 505 340 565 305 565 245" stroke="#f8fafc" stroke-width="28"
+                    stroke-dasharray="7 7" stroke-dashoffset="7" opacity="0.45" stroke-linecap="butt" />
+
+                <path d="M 240 84 C 145 94 75 115 75 172" stroke="#ff1801" stroke-width="28"
+                    stroke-dasharray="7 7" opacity="0.6" stroke-linecap="butt" />
+                <path d="M 240 84 C 145 94 75 115 75 172" stroke="#f8fafc" stroke-width="28"
+                    stroke-dasharray="7 7" stroke-dashoffset="7" opacity="0.4" stroke-linecap="butt" />
+
+                <!-- Track outer border & asphalt bed -->
+                <use href="#gp-track-path" stroke="#242836" stroke-width="22" stroke-linejoin="round" />
+                <use href="#gp-track-path" stroke="#11131a" stroke-width="18" stroke-linejoin="round" />
+                <use href="#gp-track-path" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1.2"
+                    stroke-dasharray="5 9" stroke-linejoin="round" />
+
+                <!-- Start / Finish checkered gantry line -->
+                <rect x="251" y="328" width="8" height="24" fill="url(#checkered-sf)" rx="1" />
+                <line x1="255" y1="322" x2="255" y2="358" stroke="#ff1801" stroke-width="1.5" opacity="0.7" />
+
+                <!-- Sector marker ticks -->
+                <circle cx="520" cy="100" r="3.5" fill="#08080a" stroke="#94a3b8" stroke-width="1.5" />
+                <circle cx="75" cy="172" r="3.5" fill="#08080a" stroke="#94a3b8" stroke-width="1.5" />
+
+                <!-- Labels -->
+                <text x="255" y="376" fill="#94a3b8" font-size="10" font-weight="700" letter-spacing="1.5"
+                    text-anchor="middle">S/F</text>
+                <text x="536" y="96" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1">S1</text>
+                <text x="50" y="175" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1"
+                    text-anchor="end">S2</text>
+                <text x="580" y="295" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1">T1</text>
+
+                <!-- Car 2 (Ghost / Rival) green telemetry trail (SMIL-synced with car 2) -->
+                <use href="#gp-track-path" stroke="#00ff66" stroke-width="6"
+                    stroke-linecap="round" filter="url(#glow-green)" opacity="0.45"
+                    stroke-dasharray="115 885" stroke-dashoffset="115">
+                    <animate attributeName="stroke-dashoffset" from="115" to="-885"
+                        dur="11s" begin="-4.18s" repeatCount="indefinite" />
+                </use>
+                <use href="#gp-track-path" stroke="#86efac" stroke-width="2"
+                    stroke-linecap="round" opacity="0.9"
+                    stroke-dasharray="42 958" stroke-dashoffset="42">
+                    <animate attributeName="stroke-dashoffset" from="42" to="-958"
+                        dur="11s" begin="-4.18s" repeatCount="indefinite" />
+                </use>
+
+                <!-- Car 1 (Primary) red telemetry trail (SMIL-synced with car 1) -->
+                <use href="#gp-track-path" stroke="#ff1801" stroke-width="7"
+                    stroke-linecap="round" filter="url(#glow-red)" opacity="0.7"
+                    stroke-dasharray="150 850" stroke-dashoffset="150">
+                    <animate attributeName="stroke-dashoffset" from="150" to="-850"
+                        dur="8s" begin="0s" repeatCount="indefinite" />
+                </use>
+                <use href="#gp-track-path" stroke="#ff8a7a" stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-dasharray="55 945" stroke-dashoffset="55">
+                    <animate attributeName="stroke-dashoffset" from="55" to="-945"
+                        dur="8s" begin="0s" repeatCount="indefinite" />
+                </use>
+
+                <!-- Car 2 Marker (Green) -->
+                <g class="f1-car f1-car-green" filter="url(#glow-green)">
+                    <polygon points="8,0 -6,-3.5 -3.5,0 -6,3.5" fill="#00ff66" />
+                    <circle cx="1" cy="0" r="1.4" fill="#f8fafc" />
+                    <animateMotion dur="11s" begin="-4.18s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#gp-track-path" />
+                    </animateMotion>
+                </g>
+
+                <!-- Car 1 Marker (Red) -->
+                <g class="f1-car f1-car-red" filter="url(#glow-red)">
+                    <polygon points="9.5,0 -7,-4 -4,0 -7,4" fill="#ff1801" />
+                    <circle cx="1.5" cy="0" r="1.6" fill="#fff" />
+                    <animateMotion dur="8s" begin="0s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#gp-track-path" />
+                    </animateMotion>
+                </g>
+            </svg>
+
+            <div class="track-legend">
+                <span><i class="legend-dot dot-red"></i>CAR 01 · SOFT</span>
+                <span><i class="legend-dot dot-green"></i>CAR 02 · GHOST</span>
+                <span class="legend-sector">S1 · S2 · S3</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section" id="projects">
+        <p class="section-label">01 / THE GARAGE</p>
+        <h2>Featured Projects.</h2>
+        <div class="project-list">
+            <div class="project-card">
+                <div class="project-preview-frame">
+                    <div class="preview-chrome">
+                        <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <a href="https://healthvault-acbh.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="preview-url" aria-label="Open HealthVault in a new tab">healthvault-acbh.vercel.app</a>
+                        <span class="preview-live"><i aria-hidden="true"></i>LIVE</span>
+                        <a href="https://healthvault-acbh.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="preview-open-btn" aria-label="Open HealthVault full site">Open ↗</a>
+                    </div>
+                    <div class="preview-viewport">
+                        <img src="assets/healthvault-preview.jpg"
+                            alt="HealthVault — Personal Health Intelligence dashboard preview" loading="lazy"
+                            class="preview-fallback">
+                        <iframe src="https://healthvault-acbh.vercel.app/"
+                            title="Interactive preview of HealthVault" loading="lazy"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+                    </div>
+                    <div class="preview-hint">Interactive preview — click tabs inside or use Open ↗ for full view</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-badge">Web App</span>
+                    <h3>HealthVault — Personal Health Intelligence</h3>
+                    <p>A privacy-first personal health intelligence and medication management platform featuring NFC
+                        logging, predictive stock depletion, routine analytics, caregiver escalation, and AES-GCM
+                        encrypted backups.</p>
+                    <div class="project-tags">
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>FastAPI</span>
+                        <span>Web NFC</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/nikhilaryan6115-design/Health_vault" target="_blank"
+                        rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-preview-frame">
+                    <div class="preview-chrome">
+                        <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <a href="https://ai-code-review-assistant-lovat.vercel.app/manager" target="_blank"
+                            rel="noopener noreferrer" class="preview-url"
+                            aria-label="Open RevAI in a new tab">ai-code-review-assistant-lovat.vercel.app</a>
+                        <span class="preview-live"><i aria-hidden="true"></i>LIVE</span>
+                        <a href="https://ai-code-review-assistant-lovat.vercel.app/manager" target="_blank"
+                            rel="noopener noreferrer" class="preview-open-btn" aria-label="Open RevAI full site">Open ↗</a>
+                    </div>
+                    <div class="preview-viewport">
+                        <img src="assets/revai-preview.jpg"
+                            alt="RevAI — Code Review Assistant dashboard preview" loading="lazy"
+                            class="preview-fallback">
+                        <iframe src="https://ai-code-review-assistant-lovat.vercel.app/manager"
+                            title="Interactive preview of RevAI" loading="lazy"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+                    </div>
+                    <div class="preview-hint">Interactive preview — switch Manager/Developer &amp; tabs inside</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-badge">AI Platform</span>
+                    <h3>RevAI — Code Review Assistant</h3>
+                    <p>An AI-powered code review assistant powered by Qwen2.5-Coder 7B to pre-review pull requests,
+                        catch security vulnerabilities and performance bottlenecks, score risk, and propose unified diff
+                        fixes across Manager and Developer views.</p>
+                    <div class="project-tags">
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>Tailwind CSS</span>
+                        <span>Qwen2.5-Coder</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/nikhilaryan6115-design/ai-code-review-assistant" target="_blank"
+                        rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-body">
+                    <span class="project-badge badge-extension">Chrome Extension</span>
+                    <h3>WHACKFLOW — Repository Intelligence</h3>
+                    <p>An extension-first developer tool combining a Chrome Manifest V3 Side Panel, a Python
+                        intelligence engine (FastAPI with multi-provider AI and rule-based fallback), Git hook CLI, and
+                        a GitHub Action for staged diff commit intelligence and grounded README generation.</p>
+                    <div class="project-tags">
+                        <span>Manifest V3</span>
+                        <span>FastAPI</span>
+                        <span>Git Hooks</span>
+                        <span>GitHub Actions</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/nikhilaryan6115-design/whackflow" target="_blank"
+                        rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-body">
+                    <span class="project-badge badge-data">Data / ML</span>
+                    <h3>SupeRR Selector — Cricket Pressure Analytics</h3>
+                    <p>Python pipeline for Rajasthan Royals SupeRR Selector Season 2 (IPL + T20I, 2022+). Models
+                        ball-by-ball leverage via out-of-fold win probability and blended WPA/ridge ratings, validated
+                        chronologically with bootstrap confidence tiers.</p>
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>pandas</span>
+                        <span>scikit-learn</span>
+                        <span>scipy</span>
+                    </div>
+                </div>
+                <details class="project-details">
+                    <summary>View Mathematical Methodology</summary>
+                    <div class="methodology-panel">
+                        <p class="methodology-intro">Multi-factor, context-aware scoring framework to identify players
+                            who consistently perform under high-pressure IPL &amp; T20I situations.</p>
+
+                        <div class="method-section">
+                            <h4>1. Ball-by-Ball Pressure Scoring Engine (0–100)</h4>
+                            <p class="method-label">First-Innings Pressure</p>
+                            <div class="math-block">
+                                <span><i>P</i><sub>1</sub> = 20 + 28<i>T</i><sup>1.35</sup> + 2.6<i>W</i> + 3<i>D</i></span>
+                            </div>
+
+                            <p class="method-label">Second-Innings Chase Pressure</p>
+                            <div class="math-block">
+                                <span class="math-eq"><i>RRR</i> = <span class="frac"><span>Runs Required</span><span>Overs Remaining</span></span></span>
+                                <span class="math-eq"><i>CRR</i> = <span class="frac"><span>Runs Scored</span><span>Overs Completed</span></span></span>
+                                <span><i>P</i><sub>2</sub> = 12 + 42<i>R</i> + 18<i>U</i> + 16<i>W</i> + 2<i>D</i></span>
+                            </div>
+
+                            <ul class="method-vars">
+                                <li><b><i>T</i></b>: Match progression</li>
+                                <li><b><i>W</i></b>: Proportion of wickets lost</li>
+                                <li><b><i>D</i></b>: Dot balls in the trailing six deliveries</li>
+                                <li><b><i>R</i></b> = min(1.5, max(0, (<i>RRR</i> − <i>CRR</i>) / 8)): Normalized run-rate pressure</li>
+                                <li><b><i>U</i></b> = 1 − (Balls Remaining / Total Legal Balls): Chase urgency</li>
+                            </ul>
+                            <p class="method-note">Knockout matches receive a <b>5%</b> pressure multiplier (capped at
+                                <b>100</b>). Deliveries scoring <b>≥ 60</b> are classified as high-pressure.</p>
+                        </div>
+
+                        <div class="method-section">
+                            <h4>2. Contextual Performance Weighting</h4>
+                            <div class="method-pills">
+                                <span>T20I weight: <b>1.00</b></span>
+                                <span>IPL weight: <b>0.92</b></span>
+                            </div>
+                            <p class="method-label">Exponential Recency Decay &amp; Combined Weight</p>
+                            <div class="math-block">
+                                <span class="math-eq"><i>R</i><sub>w</sub> = 0.5<sup><span class="exp-frac">Age in Days / 365</span></sup></span>
+                                <span><i>W</i><sub>d</sub> = <i>C</i> × <i>R</i><sub>w</sub></span>
+                            </div>
+                        </div>
+
+                        <div class="method-section">
+                            <h4>3. Batter Evaluation Model</h4>
+                            <p class="method-note">Evaluated on pressure strike rate, normal strike rate, pressure
+                                impact, boundary rate, match-to-match consistency, and pressure-vs-baseline.</p>
+
+                            <p class="method-label">Pressure Impact</p>
+                            <div class="math-block">
+                                <span><i>PI</i> = <i>PR</i> − (<i>PB</i> × <span class="frac"><span><i>NSR</i></span><span>100</span></span>)</span>
+                            </div>
+
+                            <p class="method-label">Empirical Bayes Shrinkage</p>
+                            <div class="math-block">
+                                <span><i>SR</i><sub>s</sub> = <span class="frac"><span><i>n</i><i>SR</i> + 25<i>μ</i></span><span><i>n</i> + 25</span></span></span>
+                            </div>
+
+                            <p class="method-label">Batter Composite Score</p>
+                            <div class="math-block math-block-accent">
+                                <span><i>BS</i> = 100(0.35<i>S</i> + 0.25<i>I</i> + 0.10<i>B</i> + 0.15<i>C</i> + 0.15<i>V</i>)</span>
+                            </div>
+                            <p class="method-note">Where <b><i>S</i></b>, <b><i>I</i></b>, <b><i>B</i></b>,
+                                <b><i>C</i></b>, and <b><i>V</i></b> are normalized pressure strike rate, pressure
+                                impact, boundary rate, consistency, and pressure-versus-baseline performance.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+        <p class="section-label">02 / ABOUT ME</p>
+        <h2>Beyond the Starting Line.</h2>
+        <div class="about-grid">
+            <p class="section-text">
+                I am a Computer Science undergraduate who approaches software engineering with precision and focus. I
+                enjoy exploring backend architecture, terminal scripting, and turning logic into functional code.
+            </p>
+            <div class="about-stats">
+                <div class="about-stat">
+                    <span class="about-stat-value">1st Year</span>
+                    <span class="about-stat-label">B.Tech CS</span>
+                </div>
+                <div class="about-stat">
+                    <span class="about-stat-value">Bengaluru</span>
+                    <span class="about-stat-label">India</span>
+                </div>
+                <div class="about-stat">
+                    <span class="about-stat-value">4</span>
+                    <span class="about-stat-label">Shipped Projects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="section" id="experience">
+        <p class="section-label">03 / TRACK RECORD</p>
+        <h2>Experience &amp; Achievements.</h2>
+        <div class="experience-grid">
+            <div class="experience-card">
+                <span class="project-badge badge-extension">5th Place</span>
+                <h3>Hacktober</h3>
+                <p class="experience-role">Competition Achievement</p>
+                <p class="experience-desc">Finished 5th place overall <span class="metric-placeholder">[out of X teams]</span> in Hacktober.</p>
+            </div>
+
+            <div class="experience-card">
+                <span class="project-badge badge-extension">Rank 5 · Shortlisted</span>
+                <h3>Startup Wars — Idea Submission</h3>
+                <p class="experience-role">Team Jugaad.exe · Dec 2026</p>
+                <p class="experience-desc">Shortlisted at Rank 5 (Score: 7) with team Jugaad.exe in the Startup Wars Idea Submission round (14–19 Dec 2026).</p>
+            </div>
+
+            <div class="experience-card">
+                <span class="project-badge badge-extension">11th Place</span>
+                <h3>RIT wHACKiest</h3>
+                <p class="experience-role">Hackathon Placement</p>
+                <p class="experience-desc">Secured 11th place <span class="metric-placeholder">[out of X teams]</span> at the RIT wHACKiest hackathon.</p>
+            </div>
+
+            <div class="experience-card">
+                <span class="project-badge badge-extension">Top 25</span>
+                <h3>Rajasthan Royals — SupeRR Selector</h3>
+                <p class="experience-role">Season 2 · Sports Data Analytics</p>
+                <p class="experience-desc">Placed in the Top 25 by building a Python win-probability and pressure
+                    analytics pipeline to rank the top 10 T20 batters and bowlers under pressure.</p>
+            </div>
+
+            <div class="experience-card">
+                <span class="project-badge">Organizing Committee</span>
+                <h3>HackBriven — Build Bengaluru 2.0</h3>
+                <p class="experience-role">Organizing OC</p>
+                <p class="experience-desc">Served on the Organizing Committee helping coordinate and run Build
+                    Bengaluru 2.0, a 24-hour offline hackathon in Bengaluru.</p>
+            </div>
+
+            <div class="experience-card">
+                <span class="project-badge">Organizing Committee</span>
+                <h3>Go For Gold Winter Camp 2026</h3>
+                <p class="experience-role">Outreach · Event Management · Ops &amp; Hospitality</p>
+                <p class="experience-desc">Managed outreach, event execution, on-ground operations, and hospitality as
+                    part of the Organizing Committee.</p>
+            </div>
+
+            <div class="experience-card">
+                <span class="project-badge badge-data">Startup Pitch</span>
+                <h3>Mercedes-Benz (MBRDI) — Climate Tech Launchpad</h3>
+                <p class="experience-role">Climate Tech Startup Pitch</p>
+                <p class="experience-desc">Pitched a climate tech startup concept at the Mercedes-Benz Research &amp;
+                    Development India (MBRDI) Climate Tech Launchpad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
+        <p class="section-label">04 / TECHNICAL STATS</p>
+        <h2>What I Know.</h2>
+        <div class="skills-grid">
+            <div class="skill-group">
+                <h3>Languages</h3>
+                <div class="skill-tags">
+                    <span>Python</span>
+                    <span>TypeScript</span>
+                    <span>SQL</span>
+                    <span>C</span>
+                    <span>HTML &amp; CSS</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Frameworks &amp; Web</h3>
+                <div class="skill-tags">
+                    <span>React</span>
+                    <span>Tailwind CSS</span>
+                    <span>FastAPI</span>
+                    <span>Chrome Manifest V3</span>
+                    <span>Web NFC</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Data &amp; ML</h3>
+                <div class="skill-tags">
+                    <span>pandas</span>
+                    <span>scikit-learn</span>
+                    <span>scipy</span>
+                    <span>Qwen2.5-Coder</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Tools &amp; Workflow</h3>
+                <div class="skill-tags">
+                    <span>Git &amp; GitHub</span>
+                    <span>GitHub Actions</span>
+                    <span>Git Hooks</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOBBIES SECTION -->
+    <section class="section" id="hobbies">
+        <p class="section-label">05 / INTERESTS</p>
+        <h2>Hobbies.</h2>
+        <div class="grid-container">
+            <div class="card accent-card">Formula 1 Racing</div>
+            <div class="card accent-card">Cricket</div>
+            <div class="card accent-card">Music & Audio</div>
+            <div class="card accent-card">Tech Research</div>
+        </div>
+    </section>
+
+    <!-- RESUME SECTION -->
+    <section class="section" id="resume">
+        <div class="resume-header">
+            <div>
+                <p class="section-label">06 / RESUME</p>
+                <h2>Curriculum Vitae.</h2>
+            </div>
+            <div class="resume-actions">
+                <a href="resume.html" target="_blank" rel="noopener noreferrer" class="project-link">Open &amp; Print PDF ↗</a>
+            </div>
+        </div>
+
+        <article class="resume-paper" aria-label="Nikhil Aryan Resume">
+            <aside class="resume-sidebar">
+                <div class="resume-identity">
+                    <h3>Nikhil Aryan</h3>
+                    <div class="resume-identity-rule"></div>
+                    <p>Computer Science<br>Undergraduate / Developer</p>
+                </div>
+
+                <div class="resume-side-block">
+                    <h4>Details</h4>
+                    <ul class="resume-details">
+                        <li>
+                            <span>Email</span>
+                            <a href="mailto:nikhilaryan6115@gmail.com">nikhilaryan6115@gmail.com</a>
+                        </li>
+                        <li>
+                            <span>GitHub</span>
+                            <a href="https://github.com/nikhilaryan6115-design" target="_blank"
+                                rel="noopener noreferrer">github.com/nikhilaryan6115-design</a>
+                        </li>
+                        <li>
+                            <span>LinkedIn</span>
+                            <a href="https://www.linkedin.com/in/nikhil-aryan-3ab8a7414/" target="_blank"
+                                rel="noopener noreferrer">linkedin.com/in/nikhil-aryan-3ab8a7414</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="resume-side-block">
+                    <h4>Technical Skills</h4>
+                    <ul class="resume-skills">
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>TypeScript</li>
+                        <li>HTML &amp; CSS</li>
+                        <li>React</li>
+                        <li>Tailwind CSS</li>
+                        <li>FastAPI</li>
+                        <li>pandas</li>
+                        <li>Git &amp; GitHub</li>
+                        <li>GitHub Actions</li>
+                        <li>Git Hooks</li>
+                        <li>Chrome Manifest V3</li>
+                        <li>Web NFC</li>
+                    </ul>
+                </div>
+
+                <div class="resume-side-block">
+                    <h4>Interests</h4>
+                    <p class="resume-interests">Formula 1, Cricket, Music &amp; Audio, Tech Research</p>
+                </div>
+            </aside>
+
+            <div class="resume-main">
+                <div class="resume-block">
+                    <h4>Professional Summary</h4>
+                    <p>Computer Science student who builds modern applications, solves complex problems, and optimizes
+                        performance. Focused on backend architecture, terminal scripting, and turning logic into
+                        functional code.</p>
+                </div>
+
+                <div class="resume-block">
+                    <h4>Projects</h4>
+
+                    <div class="resume-item">
+                        <div class="resume-item-title">
+                            <a href="https://healthvault-acbh.vercel.app/" target="_blank"
+                                rel="noopener noreferrer">HealthVault: Personal Health Intelligence</a>
+                            <span>| React, TypeScript, FastAPI, Web NFC</span>
+                        </div>
+                        <ul>
+                            <li>Built a privacy-first medication management platform with NFC dose logging, predictive
+                                stock depletion, routine analytics, and caregiver escalation.</li>
+                            <li>Protected user data with AES-GCM encrypted backups.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-title">
+                            <a href="https://ai-code-review-assistant-lovat.vercel.app/manager" target="_blank"
+                                rel="noopener noreferrer">RevAI: Code Review Assistant</a>
+                            <span>| React, TypeScript, Tailwind CSS, Qwen2.5-Coder 7B</span>
+                        </div>
+                        <ul>
+                            <li>Built an AI assistant that pre-reviews pull requests for security vulnerabilities and
+                                performance bottlenecks, scores risk, and proposes unified-diff fixes.</li>
+                            <li>Designed separate Manager and Developer views.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-title">
+                            <a href="https://github.com/nikhilaryan6115-design/whackflow" target="_blank"
+                                rel="noopener noreferrer">WHACKFLOW: Repository Intelligence</a>
+                            <span>| Chrome Manifest V3, FastAPI, Git Hooks, GitHub Actions</span>
+                        </div>
+                        <ul>
+                            <li>Built a Chrome side-panel tool backed by a FastAPI engine (multi-provider AI with
+                                rule-based fallback), a Git hook CLI, and a GitHub Action for staged-diff commit
+                                intelligence and grounded README generation.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-title">
+                            SupeRR Selector: Cricket Pressure Analytics
+                            <span>| Python, pandas, scikit-learn, scipy</span>
+                        </div>
+                        <ul>
+                            <li>Built a pipeline for Rajasthan Royals SupeRR Selector Season 2 (IPL and T20I, 2022
+                                onward): out-of-fold win probability for ball-by-ball leverage, and player scoring from
+                                blended Win Probability Added and ridge role-adjusted expectations.</li>
+                            <li>Validated on a chronological holdout and ranked the top 10 batters and bowlers under
+                                pressure with bootstrap confidence tiers.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="resume-block">
+                    <h4>Achievements &amp; Hackathons</h4>
+                    <ul class="resume-achievements">
+                        <li>Rank 5 (Shortlisted), Startup Wars — Idea Submission (Team Jugaad.exe, Score: 7 · Dec 2026)</li>
+                        <li>Top 25, Rajasthan Royals SupeRR Selector (Season 2)</li>
+                        <li>5th place, Hacktober</li>
+                        <li>11th place, RIT wHACKiest hackathon</li>
+                    </ul>
+                </div>
+
+                <div class="resume-block">
+                    <h4>Experience &amp; Leadership</h4>
+
+                    <div class="resume-item">
+                        <div class="resume-item-title">Organizing Committee, HackBriven: Build Bengaluru 2.0</div>
+                        <ul>
+                            <li>Helped run a 24-hour offline hackathon.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-title">Organizing Committee, Go For Gold Winter Camp 2026</div>
+                        <p class="resume-exp-desc">Managed outreach, event execution, operations, and hospitality.</p>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-title">Startup Pitch, Mercedes-Benz R&amp;D India (MBRDI) Climate Tech
+                            Launchpad</div>
+                        <p class="resume-exp-desc">Pitched a climate tech startup concept.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+        <p class="section-label">07 / THE NEXT MOVE</p>
+        <h2>Have an idea?<br>Let's connect.</h2>
+        <p class="section-text">Always open to learning, collaborating, and exploring interesting opportunities.</p>
+        <a href="mailto:nikhilaryan6115@gmail.com" class="email-link">nikhilaryan6115@gmail.com ↗</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Nikhil Aryan. Built with pure HTML & CSS.</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+</body>
+
+</html>
