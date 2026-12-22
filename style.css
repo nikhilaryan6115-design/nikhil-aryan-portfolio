@@ -306,15 +306,14 @@ body {
 
 .typewriter-text::after {
     content: "Developer";
-    animation: rotateRoles 12s infinite;
+    animation: rotateRoles 9s infinite;
     color: var(--primary-red);
 }
 
 @keyframes rotateRoles {
-    0% { content: "Developer"; }
-    25% { content: "Tech Enthusiast"; }
-    50% { content: "Cricketer"; }
-    75% { content: "F1 Fan"; }
+    0%, 32% { content: "Developer"; }
+    33.33%, 65% { content: "Problem Solver"; }
+    66.66%, 99% { content: "Builder"; }
     100% { content: "Developer"; }
 }
 

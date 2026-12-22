@@ -36,14 +36,12 @@
         return;
     }
 
-    // Optional role-synced images: if you later drop `assets/cricket-reveal.webp`
-    // into `assets/`, it automatically swaps when the headline rotates to "Cricketer".
+    // Role-synced reveal image map matching hero rotating headline states.
     const REVEAL_IMAGE_MAP = {
         default: "assets/max-hero.jpg",
         "Developer": "assets/max-hero.jpg",
-        "Tech Enthusiast": "assets/max-hero.jpg",
-        "F1 Fan": "assets/max-hero.jpg",
-        "Cricketer": "assets/cricket-reveal.webp",
+        "Problem Solver": "assets/max-hero.jpg",
+        "Builder": "assets/max-hero.jpg",
     };
 
     const imageCache = new Map();
