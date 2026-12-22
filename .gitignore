@@ -1,0 +1,4 @@
+*.step
+*.stp
+cad-raw/
+.DS_Store

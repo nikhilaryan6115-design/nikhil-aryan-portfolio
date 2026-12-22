@@ -1,0 +1,203 @@
+/* ==========================================
+   THERMO-R CENTERED CAD SHOWCASE
+   Scoped under #thermo-r / .thermo-*
+   ========================================== */
+
+.thermo-section {
+    max-width: 1300px;
+}
+
+.thermo-header-centered {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 1.75rem;
+}
+
+.thermo-header-centered h2 {
+    margin-bottom: 0.45rem;
+}
+
+.thermo-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* CENTERED SINGLE-FOCUS CAD STAGE */
+.thermo-stage {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #0c0e14;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 26px 68px rgba(0, 0, 0, 0.52);
+}
+
+.thermo-canvas-wrap {
+    position: relative;
+    height: clamp(360px, 60vh, 560px);
+    width: 100%;
+    background:
+        radial-gradient(ellipse 68% 60% at 50% 45%, rgba(44, 52, 72, 0.52) 0%, #0b0d13 78%);
+    overflow: hidden;
+    cursor: grab;
+}
+
+.thermo-canvas-wrap:active {
+    cursor: grabbing;
+}
+
+.thermo-canvas-wrap canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* SVG LEADER LINES OVERLAY */
+.thermo-callout-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+}
+
+/* MINIMAL EXPLODE READOUT */
+.thermo-hud-explode-pill {
+    position: absolute;
+    top: 0.95rem;
+    right: 1rem;
+    z-index: 3;
+    pointer-events: none;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: rgba(11, 13, 18, 0.72);
+    border: 1px solid rgba(56, 63, 84, 0.65);
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+}
+
+.thermo-hud-explode-pill strong {
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    margin-left: 0.2rem;
+}
+
+.thermo-error-banner {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 2rem;
+    text-align: center;
+    background: rgba(11, 13, 18, 0.94);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.thermo-error-banner[hidden] {
+    display: none;
+}
+
+.thermo-error-banner strong {
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+/* MINIMAL BOTTOM CONTROL STRIP */
+.thermo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1.25rem;
+    background: rgba(18, 19, 24, 0.92);
+    border-top: 1px solid var(--border);
+}
+
+.thermo-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex: 1 1 240px;
+    max-width: 420px;
+}
+
+.thermo-slider-wrap label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.thermo-slider {
+    flex: 1;
+    accent-color: var(--primary-red);
+    cursor: pointer;
+    height: 4px;
+}
+
+.thermo-slider-val {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    min-width: 2.5rem;
+    text-align: right;
+}
+
+.thermo-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.thermo-ctrl-btn {
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 0.4rem 0.78rem;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+}
+
+.thermo-ctrl-btn:hover {
+    border-color: var(--primary-red);
+    color: var(--text-main);
+}
+
+.thermo-ctrl-btn.is-active,
+.thermo-ctrl-btn[aria-pressed="true"] {
+    background: rgba(255, 24, 1, 0.14);
+    border-color: var(--primary-red);
+    color: #fff;
+}
+
+@media (max-width: 640px) {
+    .thermo-controls {
+        padding: 0.75rem 0.9rem;
+    }
+    .thermo-slider-wrap {
+        max-width: none;
+    }
+}

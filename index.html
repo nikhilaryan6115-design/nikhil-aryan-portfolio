@@ -6,9 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nikhil Aryan | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="thermo-r/thermo-r.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 
 <body>
+
+    <!-- LIVE TELEMETRY SCROLL PROGRESS BAR -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
     <!-- NAVBAR -->
     <nav class="navbar">
@@ -18,14 +30,15 @@
             <li><a href="#about">About</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
-            <li><a href="#hobbies">Hobbies</a></li>
-            <li><a href="#resume">Resume</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
     <!-- HERO SECTION -->
     <section class="hero" id="home">
+        <!-- LIQUID REVEAL CANVAS (behind F1 track & hero text) -->
+        <canvas id="hero-reveal-canvas" class="hero-reveal-canvas" aria-hidden="true"></canvas>
+
         <div class="hero-content">
             <p class="greeting">Hi, It's Nikhil</p>
             <h1>I'm a <span class="typewriter-text"></span></h1>
@@ -34,16 +47,29 @@
                 pipelines.
             </p>
 
-            <!-- SOCIAL LINKS -->
-            <div class="social-icons">
-                <a href="https://github.com/nikhilaryan6115-design" target="_blank" class="social-btn">GitHub</a>
-                <a href="https://www.linkedin.com/in/nikhil-aryan-3ab8a7414/" target="_blank"
-                    class="social-btn">LinkedIn</a>
+            <div class="hero-actions">
+                <a href="#projects" class="btn-primary">View Projects</a>
+                <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">Resume ↗</a>
             </div>
 
-            <div class="hero-actions">
-                <a href="mailto:nikhilaryan6115@gmail.com" class="btn-primary">Hire me</a>
-                <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">Resume ↗</a>
+            <!-- SOCIAL LINKS -->
+            <div class="social-icons">
+                <a href="https://github.com/nikhilaryan6115-design" target="_blank" rel="noopener noreferrer"
+                    class="social-link">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/nikhil-aryan-3ab8a7414/" target="_blank" rel="noopener noreferrer"
+                    class="social-link">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
             </div>
         </div>
 
@@ -92,27 +118,40 @@
                         <rect x="3" width="3" height="3" fill="#08080a" />
                         <rect y="3" width="3" height="3" fill="#08080a" />
                     </pattern>
+
+                    <!-- Softly dim only the static track stroke behind the left hero text block -->
+                    <radialGradient id="track-fade-grad" cx="0.22" cy="0.52" r="0.34">
+                        <stop offset="0%" stop-color="#474747" />
+                        <stop offset="65%" stop-color="#9e9e9e" />
+                        <stop offset="100%" stop-color="#ffffff" />
+                    </radialGradient>
+                    <mask id="track-text-fade">
+                        <rect width="640" height="400" fill="url(#track-fade-grad)" />
+                    </mask>
                 </defs>
 
                 <!-- Subtle telemetry grid backdrop -->
                 <rect width="640" height="400" fill="url(#telemetry-grid)" />
 
-                <!-- Subtle corner kerbs (Red & White) -->
-                <path d="M 420 340 C 505 340 565 305 565 245" stroke="#ff1801" stroke-width="28"
-                    stroke-dasharray="7 7" opacity="0.65" stroke-linecap="butt" />
-                <path d="M 420 340 C 505 340 565 305 565 245" stroke="#f8fafc" stroke-width="28"
-                    stroke-dasharray="7 7" stroke-dashoffset="7" opacity="0.45" stroke-linecap="butt" />
+                <!-- Static track bed & kerbs (gently dimmed behind hero text) -->
+                <g mask="url(#track-text-fade)">
+                    <!-- Subtle corner kerbs (Red & White) -->
+                    <path d="M 420 340 C 505 340 565 305 565 245" stroke="#ff1801" stroke-width="28"
+                        stroke-dasharray="7 7" opacity="0.65" stroke-linecap="butt" />
+                    <path d="M 420 340 C 505 340 565 305 565 245" stroke="#f8fafc" stroke-width="28"
+                        stroke-dasharray="7 7" stroke-dashoffset="7" opacity="0.45" stroke-linecap="butt" />
 
-                <path d="M 240 84 C 145 94 75 115 75 172" stroke="#ff1801" stroke-width="28"
-                    stroke-dasharray="7 7" opacity="0.6" stroke-linecap="butt" />
-                <path d="M 240 84 C 145 94 75 115 75 172" stroke="#f8fafc" stroke-width="28"
-                    stroke-dasharray="7 7" stroke-dashoffset="7" opacity="0.4" stroke-linecap="butt" />
+                    <path d="M 240 84 C 145 94 75 115 75 172" stroke="#ff1801" stroke-width="28"
+                        stroke-dasharray="7 7" opacity="0.6" stroke-linecap="butt" />
+                    <path d="M 240 84 C 145 94 75 115 75 172" stroke="#f8fafc" stroke-width="28"
+                        stroke-dasharray="7 7" stroke-dashoffset="7" opacity="0.4" stroke-linecap="butt" />
 
-                <!-- Track outer border & asphalt bed -->
-                <use href="#gp-track-path" stroke="#242836" stroke-width="22" stroke-linejoin="round" />
-                <use href="#gp-track-path" stroke="#11131a" stroke-width="18" stroke-linejoin="round" />
-                <use href="#gp-track-path" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1.2"
-                    stroke-dasharray="5 9" stroke-linejoin="round" />
+                    <!-- Track outer border & asphalt bed -->
+                    <use href="#gp-track-path" stroke="#242836" stroke-width="22" stroke-linejoin="round" />
+                    <use href="#gp-track-path" stroke="#11131a" stroke-width="18" stroke-linejoin="round" />
+                    <use href="#gp-track-path" stroke="rgba(148, 163, 184, 0.22)" stroke-width="1.2"
+                        stroke-dasharray="5 9" stroke-linejoin="round" />
+                </g>
 
                 <!-- Start / Finish checkered gantry line -->
                 <rect x="251" y="328" width="8" height="24" fill="url(#checkered-sf)" rx="1" />
@@ -120,14 +159,11 @@
 
                 <!-- Sector marker ticks -->
                 <circle cx="520" cy="100" r="3.5" fill="#08080a" stroke="#94a3b8" stroke-width="1.5" />
-                <circle cx="75" cy="172" r="3.5" fill="#08080a" stroke="#94a3b8" stroke-width="1.5" />
 
                 <!-- Labels -->
                 <text x="255" y="376" fill="#94a3b8" font-size="10" font-weight="700" letter-spacing="1.5"
                     text-anchor="middle">S/F</text>
                 <text x="536" y="96" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1">S1</text>
-                <text x="50" y="175" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1"
-                    text-anchor="end">S2</text>
                 <text x="580" y="295" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1">T1</text>
 
                 <!-- Car 2 (Ghost / Rival) green telemetry trail (SMIL-synced with car 2) -->
@@ -190,7 +226,7 @@
         <p class="section-label">01 / THE GARAGE</p>
         <h2>Featured Projects.</h2>
         <div class="project-list">
-            <div class="project-card">
+            <div class="project-card" data-skills="react,typescript,fastapi,web-nfc,git">
                 <div class="project-preview-frame">
                     <div class="preview-chrome">
                         <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -229,7 +265,7 @@
                 </div>
             </div>
 
-            <div class="project-card">
+            <div class="project-card" data-skills="react,typescript,tailwind-css,qwen2.5-coder,git">
                 <div class="project-preview-frame">
                     <div class="preview-chrome">
                         <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -269,7 +305,7 @@
                 </div>
             </div>
 
-            <div class="project-card">
+            <div class="project-card" data-skills="python,fastapi,chrome-manifest-v3,git-hooks,github-actions,git">
                 <div class="project-body">
                     <span class="project-badge badge-extension">Chrome Extension</span>
                     <h3>WHACKFLOW — Repository Intelligence</h3>
@@ -289,7 +325,7 @@
                 </div>
             </div>
 
-            <div class="project-card">
+            <div class="project-card" data-skills="python,pandas,scikit-learn,scipy">
                 <div class="project-body">
                     <span class="project-badge badge-data">Data / ML</span>
                     <h3>SupeRR Selector — Cricket Pressure Analytics</h3>
@@ -376,6 +412,40 @@
         </div>
     </section>
 
+    <!-- THERMO-R INTERACTIVE 3D HARDWARE SHOWCASE -->
+    <section class="section thermo-section" id="thermo-r">
+        <div class="thermo-header-centered">
+            <p class="section-label">01B / HARDWARE TELEMETRY</p>
+            <h2>THERMO-R — 3D Assembly.</h2>
+            <p class="thermo-subtitle">ESP32-based robot health-monitoring and active thermal protection concept. Drag to
+                orbit · zoom out to explode.</p>
+        </div>
+
+        <div class="thermo-stage">
+            <div id="thermo-canvas-wrap" class="thermo-canvas-wrap">
+                <svg id="thermo-callout-layer" class="thermo-callout-layer" aria-hidden="true"></svg>
+                <span class="thermo-hud-explode-pill">EXPLODE <strong id="thermo-hud-explode">0%</strong></span>
+                <div id="thermo-error-banner" class="thermo-error-banner" hidden>
+                    <strong>3D Viewport Unavailable</strong>
+                    <span>WebGL could not be initialized on this browser or device.</span>
+                </div>
+            </div>
+
+            <div class="thermo-controls">
+                <div class="thermo-slider-wrap">
+                    <label for="thermo-explode-slider">Explode</label>
+                    <input id="thermo-explode-slider" class="thermo-slider" type="range" min="0" max="100" value="0">
+                    <span id="thermo-explode-val" class="thermo-slider-val">0%</span>
+                </div>
+                <div class="thermo-btn-group">
+                    <button type="button" id="thermo-btn-callouts" class="thermo-ctrl-btn is-active"
+                        aria-pressed="true">Callouts: ON</button>
+                    <button type="button" id="thermo-btn-reset" class="thermo-ctrl-btn">Reset View</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ABOUT SECTION -->
     <section class="section" id="about">
         <p class="section-label">02 / ABOUT ME</p>
@@ -400,6 +470,14 @@
                 </div>
             </div>
         </div>
+        <div class="pit-wall-status" role="status" aria-live="off">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Internships &amp; Hackathons</span>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <span>Bengaluru, IST</span>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <time id="ist-clock" class="status-clock">--:--:--</time>
+        </div>
     </section>
 
     <!-- EXPERIENCE SECTION -->
@@ -411,21 +489,21 @@
                 <span class="project-badge badge-extension">5th Place</span>
                 <h3>Hacktober</h3>
                 <p class="experience-role">Competition Achievement</p>
-                <p class="experience-desc">Finished 5th place overall <span class="metric-placeholder">[out of X teams]</span> in Hacktober.</p>
+                <p class="experience-desc">Finished 5th place overall in Hacktober.</p>
             </div>
 
             <div class="experience-card">
                 <span class="project-badge badge-extension">Rank 5 · Shortlisted</span>
                 <h3>Startup Wars — Idea Submission</h3>
                 <p class="experience-role">Team Jugaad.exe · Dec 2026</p>
-                <p class="experience-desc">Shortlisted at Rank 5 (Score: 7) with team Jugaad.exe in the Startup Wars Idea Submission round (14–19 Dec 2026).</p>
+                <p class="experience-desc">Shortlisted at Rank 5 (Score: 7) with team Jugaad.exe in the Startup Wars Idea Submission round.</p>
             </div>
 
             <div class="experience-card">
                 <span class="project-badge badge-extension">11th Place</span>
                 <h3>RIT wHACKiest</h3>
                 <p class="experience-role">Hackathon Placement</p>
-                <p class="experience-desc">Secured 11th place <span class="metric-placeholder">[out of X teams]</span> at the RIT wHACKiest hackathon.</p>
+                <p class="experience-desc">Secured 11th place with Team Chequered Flag at the RIT wHACKiest hackathon.</p>
             </div>
 
             <div class="experience-card">
@@ -464,47 +542,56 @@
 
     <!-- SKILLS SECTION -->
     <section class="section" id="skills">
-        <p class="section-label">04 / TECHNICAL STATS</p>
-        <h2>What I Know.</h2>
+        <div class="skills-header">
+            <div>
+                <p class="section-label">04 / TECHNICAL STATS</p>
+                <h2>What I Know.</h2>
+            </div>
+            <div id="skill-filter-bar" class="skill-filter-bar" hidden>
+                <span id="skill-filter-status"></span>
+                <button type="button" id="skill-filter-reset" class="skill-reset-btn">Show all</button>
+            </div>
+        </div>
+        <p class="skills-hint">Click any skill chip to highlight matching projects in The Garage.</p>
         <div class="skills-grid">
             <div class="skill-group">
                 <h3>Languages</h3>
                 <div class="skill-tags">
-                    <span>Python</span>
-                    <span>TypeScript</span>
-                    <span>SQL</span>
-                    <span>C</span>
-                    <span>HTML &amp; CSS</span>
+                    <button type="button" class="skill-chip" data-skill="python" aria-pressed="false">Python</button>
+                    <button type="button" class="skill-chip" data-skill="typescript" aria-pressed="false">TypeScript</button>
+                    <button type="button" class="skill-chip" data-skill="sql" aria-pressed="false">SQL</button>
+                    <button type="button" class="skill-chip" data-skill="c" aria-pressed="false">C</button>
+                    <button type="button" class="skill-chip" data-skill="html-css" aria-pressed="false">HTML &amp; CSS</button>
                 </div>
             </div>
 
             <div class="skill-group">
                 <h3>Frameworks &amp; Web</h3>
                 <div class="skill-tags">
-                    <span>React</span>
-                    <span>Tailwind CSS</span>
-                    <span>FastAPI</span>
-                    <span>Chrome Manifest V3</span>
-                    <span>Web NFC</span>
+                    <button type="button" class="skill-chip" data-skill="react" aria-pressed="false">React</button>
+                    <button type="button" class="skill-chip" data-skill="tailwind-css" aria-pressed="false">Tailwind CSS</button>
+                    <button type="button" class="skill-chip" data-skill="fastapi" aria-pressed="false">FastAPI</button>
+                    <button type="button" class="skill-chip" data-skill="chrome-manifest-v3" aria-pressed="false">Chrome Manifest V3</button>
+                    <button type="button" class="skill-chip" data-skill="web-nfc" aria-pressed="false">Web NFC</button>
                 </div>
             </div>
 
             <div class="skill-group">
                 <h3>Data &amp; ML</h3>
                 <div class="skill-tags">
-                    <span>pandas</span>
-                    <span>scikit-learn</span>
-                    <span>scipy</span>
-                    <span>Qwen2.5-Coder</span>
+                    <button type="button" class="skill-chip" data-skill="pandas" aria-pressed="false">pandas</button>
+                    <button type="button" class="skill-chip" data-skill="scikit-learn" aria-pressed="false">scikit-learn</button>
+                    <button type="button" class="skill-chip" data-skill="scipy" aria-pressed="false">scipy</button>
+                    <button type="button" class="skill-chip" data-skill="qwen2.5-coder" aria-pressed="false">Qwen2.5-Coder</button>
                 </div>
             </div>
 
             <div class="skill-group">
                 <h3>Tools &amp; Workflow</h3>
                 <div class="skill-tags">
-                    <span>Git &amp; GitHub</span>
-                    <span>GitHub Actions</span>
-                    <span>Git Hooks</span>
+                    <button type="button" class="skill-chip" data-skill="git" aria-pressed="false">Git &amp; GitHub</button>
+                    <button type="button" class="skill-chip" data-skill="github-actions" aria-pressed="false">GitHub Actions</button>
+                    <button type="button" class="skill-chip" data-skill="git-hooks" aria-pressed="false">Git Hooks</button>
                 </div>
             </div>
         </div>
@@ -518,174 +605,63 @@
             <div class="card accent-card">Formula 1 Racing</div>
             <div class="card accent-card">Cricket</div>
             <div class="card accent-card">Music & Audio</div>
-            <div class="card accent-card">Tech Research</div>
+            <div class="card accent-card">ESP32 Prototyping</div>
         </div>
     </section>
 
     <!-- RESUME SECTION -->
     <section class="section" id="resume">
-        <div class="resume-header">
-            <div>
-                <p class="section-label">06 / RESUME</p>
-                <h2>Curriculum Vitae.</h2>
+        <p class="section-label">06 / RESUME</p>
+        <h2>Curriculum Vitae.</h2>
+
+        <div class="resume-card">
+            <div class="resume-card-top">
+                <div class="resume-card-copy">
+                    <span class="project-badge">One-Page CV</span>
+                    <h3>Nikhil Aryan — Software &amp; AI Developer</h3>
+                    <p>Clean, print-ready summary of projects, hackathon placements, leadership roles, and core stack.</p>
+                </div>
+                <div class="resume-card-actions">
+                    <button type="button" id="open-resume-modal" class="btn-primary">Preview PDF</button>
+                    <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">Download / Open PDF ↗</a>
+                </div>
             </div>
-            <div class="resume-actions">
-                <a href="resume.html" target="_blank" rel="noopener noreferrer" class="project-link">Open &amp; Print PDF ↗</a>
+
+            <div class="resume-stat-row">
+                <div class="resume-stat-item">
+                    <strong>4</strong>
+                    <span>Shipped Projects</span>
+                </div>
+                <div class="resume-stat-item">
+                    <strong>Top 25</strong>
+                    <span>SupeRR Selector</span>
+                </div>
+                <div class="resume-stat-item">
+                    <strong>5th</strong>
+                    <span>Hacktober</span>
+                </div>
+                <div class="resume-stat-item">
+                    <strong>Rank 5</strong>
+                    <span>Startup Wars</span>
+                </div>
             </div>
         </div>
+    </section>
 
-        <article class="resume-paper" aria-label="Nikhil Aryan Resume">
-            <aside class="resume-sidebar">
-                <div class="resume-identity">
-                    <h3>Nikhil Aryan</h3>
-                    <div class="resume-identity-rule"></div>
-                    <p>Computer Science<br>Undergraduate / Developer</p>
-                </div>
-
-                <div class="resume-side-block">
-                    <h4>Details</h4>
-                    <ul class="resume-details">
-                        <li>
-                            <span>Email</span>
-                            <a href="mailto:nikhilaryan6115@gmail.com">nikhilaryan6115@gmail.com</a>
-                        </li>
-                        <li>
-                            <span>GitHub</span>
-                            <a href="https://github.com/nikhilaryan6115-design" target="_blank"
-                                rel="noopener noreferrer">github.com/nikhilaryan6115-design</a>
-                        </li>
-                        <li>
-                            <span>LinkedIn</span>
-                            <a href="https://www.linkedin.com/in/nikhil-aryan-3ab8a7414/" target="_blank"
-                                rel="noopener noreferrer">linkedin.com/in/nikhil-aryan-3ab8a7414</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="resume-side-block">
-                    <h4>Technical Skills</h4>
-                    <ul class="resume-skills">
-                        <li>Python</li>
-                        <li>SQL</li>
-                        <li>TypeScript</li>
-                        <li>HTML &amp; CSS</li>
-                        <li>React</li>
-                        <li>Tailwind CSS</li>
-                        <li>FastAPI</li>
-                        <li>pandas</li>
-                        <li>Git &amp; GitHub</li>
-                        <li>GitHub Actions</li>
-                        <li>Git Hooks</li>
-                        <li>Chrome Manifest V3</li>
-                        <li>Web NFC</li>
-                    </ul>
-                </div>
-
-                <div class="resume-side-block">
-                    <h4>Interests</h4>
-                    <p class="resume-interests">Formula 1, Cricket, Music &amp; Audio, Tech Research</p>
-                </div>
-            </aside>
-
-            <div class="resume-main">
-                <div class="resume-block">
-                    <h4>Professional Summary</h4>
-                    <p>Computer Science student who builds modern applications, solves complex problems, and optimizes
-                        performance. Focused on backend architecture, terminal scripting, and turning logic into
-                        functional code.</p>
-                </div>
-
-                <div class="resume-block">
-                    <h4>Projects</h4>
-
-                    <div class="resume-item">
-                        <div class="resume-item-title">
-                            <a href="https://healthvault-acbh.vercel.app/" target="_blank"
-                                rel="noopener noreferrer">HealthVault: Personal Health Intelligence</a>
-                            <span>| React, TypeScript, FastAPI, Web NFC</span>
-                        </div>
-                        <ul>
-                            <li>Built a privacy-first medication management platform with NFC dose logging, predictive
-                                stock depletion, routine analytics, and caregiver escalation.</li>
-                            <li>Protected user data with AES-GCM encrypted backups.</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-item">
-                        <div class="resume-item-title">
-                            <a href="https://ai-code-review-assistant-lovat.vercel.app/manager" target="_blank"
-                                rel="noopener noreferrer">RevAI: Code Review Assistant</a>
-                            <span>| React, TypeScript, Tailwind CSS, Qwen2.5-Coder 7B</span>
-                        </div>
-                        <ul>
-                            <li>Built an AI assistant that pre-reviews pull requests for security vulnerabilities and
-                                performance bottlenecks, scores risk, and proposes unified-diff fixes.</li>
-                            <li>Designed separate Manager and Developer views.</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-item">
-                        <div class="resume-item-title">
-                            <a href="https://github.com/nikhilaryan6115-design/whackflow" target="_blank"
-                                rel="noopener noreferrer">WHACKFLOW: Repository Intelligence</a>
-                            <span>| Chrome Manifest V3, FastAPI, Git Hooks, GitHub Actions</span>
-                        </div>
-                        <ul>
-                            <li>Built a Chrome side-panel tool backed by a FastAPI engine (multi-provider AI with
-                                rule-based fallback), a Git hook CLI, and a GitHub Action for staged-diff commit
-                                intelligence and grounded README generation.</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-item">
-                        <div class="resume-item-title">
-                            SupeRR Selector: Cricket Pressure Analytics
-                            <span>| Python, pandas, scikit-learn, scipy</span>
-                        </div>
-                        <ul>
-                            <li>Built a pipeline for Rajasthan Royals SupeRR Selector Season 2 (IPL and T20I, 2022
-                                onward): out-of-fold win probability for ball-by-ball leverage, and player scoring from
-                                blended Win Probability Added and ridge role-adjusted expectations.</li>
-                            <li>Validated on a chronological holdout and ranked the top 10 batters and bowlers under
-                                pressure with bootstrap confidence tiers.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="resume-block">
-                    <h4>Achievements &amp; Hackathons</h4>
-                    <ul class="resume-achievements">
-                        <li>Rank 5 (Shortlisted), Startup Wars — Idea Submission (Team Jugaad.exe, Score: 7 · Dec 2026)</li>
-                        <li>Top 25, Rajasthan Royals SupeRR Selector (Season 2)</li>
-                        <li>5th place, Hacktober</li>
-                        <li>11th place, RIT wHACKiest hackathon</li>
-                    </ul>
-                </div>
-
-                <div class="resume-block">
-                    <h4>Experience &amp; Leadership</h4>
-
-                    <div class="resume-item">
-                        <div class="resume-item-title">Organizing Committee, HackBriven: Build Bengaluru 2.0</div>
-                        <ul>
-                            <li>Helped run a 24-hour offline hackathon.</li>
-                        </ul>
-                    </div>
-
-                    <div class="resume-item">
-                        <div class="resume-item-title">Organizing Committee, Go For Gold Winter Camp 2026</div>
-                        <p class="resume-exp-desc">Managed outreach, event execution, operations, and hospitality.</p>
-                    </div>
-
-                    <div class="resume-item">
-                        <div class="resume-item-title">Startup Pitch, Mercedes-Benz R&amp;D India (MBRDI) Climate Tech
-                            Launchpad</div>
-                        <p class="resume-exp-desc">Pitched a climate tech startup concept.</p>
-                    </div>
+    <!-- RESUME PREVIEW MODAL -->
+    <div id="resume-modal" class="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+        <div class="resume-modal-backdrop" data-close-modal></div>
+        <div class="resume-modal-dialog">
+            <div class="resume-modal-bar">
+                <span id="resume-modal-title">Nikhil Aryan — Curriculum Vitae</span>
+                <div class="resume-modal-controls">
+                    <a href="resume.html" target="_blank" rel="noopener noreferrer" class="modal-open-link">Open Full Page ↗</a>
+                    <button type="button" id="close-resume-modal" class="modal-close-btn" aria-label="Close resume preview">×</button>
                 </div>
             </div>
-        </article>
-    </section>
+            <iframe id="resume-modal-frame" title="Nikhil Aryan Resume Preview" src="about:blank"></iframe>
+        </div>
+    </div>
 
     <!-- CONTACT SECTION -->
     <section class="section contact-section" id="contact">
@@ -701,6 +677,8 @@
         <a href="#home">Back to top ↑</a>
     </footer>
 
+    <script src="script.js" defer></script>
+    <script type="module" src="thermo-r/thermo-r-viewer.js"></script>
 </body>
 
 </html>
