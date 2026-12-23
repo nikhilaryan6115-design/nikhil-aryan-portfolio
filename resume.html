@@ -16,8 +16,8 @@
             --paper: #ffffff;
             --backdrop: #0b0d10;
             --ink: #111111;
-            --ink-soft: #2a2a2a;
-            --rule: #cfcfcf;
+            --ink-soft: #222222;
+            --rule: #111111;
             --accent: #ff1801;
         }
 
@@ -29,7 +29,6 @@
             padding: 1.5rem 1rem 3rem;
         }
 
-        /* TOP TOOLBAR (hidden when printing) */
         .toolbar {
             max-width: 820px;
             margin: 0 auto 1rem;
@@ -71,56 +70,48 @@
             border-color: #d61400;
         }
 
-        /* RESUME SHEET (SINGLE-COLUMN ATS FORMAT) */
         .resume-sheet {
             max-width: 820px;
             margin: 0 auto;
             background: var(--paper);
             color: var(--ink);
-            padding: 2.6rem 3.1rem 2.4rem;
+            padding: 2.5rem 2.9rem 2.3rem;
             box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
             min-height: 1060px;
         }
 
-        /* HEADER */
         .resume-header {
-            text-align: center;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1rem;
         }
 
         .resume-header h1 {
-            font-size: 1.95rem;
+            font-size: 2rem;
             font-weight: 800;
-            letter-spacing: 0.6px;
-            color: #0a0a0a;
+            color: #000000;
             line-height: 1.15;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.18rem;
         }
 
         .resume-subtitle {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.7px;
-            color: var(--ink-soft);
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: #444444;
             margin-bottom: 0.35rem;
         }
 
         .resume-contact {
-            font-size: 0.74rem;
-            color: var(--ink-soft);
-            line-height: 1.5;
+            font-size: 0.78rem;
+            color: #222222;
+            line-height: 1.45;
         }
 
         .resume-contact a {
             color: inherit;
             text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.2s ease, color 0.2s ease;
         }
 
         .resume-contact a:hover {
-            color: #000000;
-            border-bottom-color: #000000;
+            text-decoration: underline;
         }
 
         .resume-contact .sep {
@@ -128,9 +119,8 @@
             color: #666666;
         }
 
-        /* SECTIONS */
         .section {
-            margin-bottom: 0.95rem;
+            margin-bottom: 0.9rem;
         }
 
         .section:last-child {
@@ -138,85 +128,103 @@
         }
 
         .section h2 {
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             font-weight: 800;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
-            color: #0a0a0a;
-            padding-bottom: 0.22rem;
-            border-bottom: 1px solid var(--rule);
-            margin-bottom: 0.5rem;
+            color: #000000;
+            padding-bottom: 0.18rem;
+            border-bottom: 1.5px solid var(--rule);
+            margin-bottom: 0.45rem;
         }
 
         .summary-text {
-            font-size: 0.78rem;
-            color: var(--ink-soft);
-            line-height: 1.48;
-        }
-
-        .bullet-list {
-            list-style: disc;
-            margin-left: 1.15rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.22rem;
-            font-size: 0.78rem;
-            color: var(--ink-soft);
-            line-height: 1.44;
-        }
-
-        .bullet-list strong {
-            color: #0f0f0f;
-            font-weight: 700;
-        }
-
-        .entry {
-            margin-bottom: 0.58rem;
-        }
-
-        .entry:last-child {
-            margin-bottom: 0;
-        }
-
-        .entry-title {
             font-size: 0.79rem;
+            color: var(--ink-soft);
+            line-height: 1.46;
+        }
+
+        .edu-row,
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .edu-school,
+        .entry-title {
+            font-size: 0.82rem;
             font-weight: 700;
-            color: #0a0a0a;
+            color: #000000;
             line-height: 1.38;
         }
 
         .entry-title a {
             color: inherit;
             text-decoration: none;
-            border-bottom: 1px dotted #888888;
         }
 
         .entry-title a:hover {
-            color: #000000;
-            border-bottom-color: #000000;
+            text-decoration: underline;
         }
 
-        .entry-meta {
-            font-weight: 600;
-            color: #222222;
+        .edu-date,
+        .entry-date {
+            font-size: 0.76rem;
+            color: #333333;
+            white-space: nowrap;
         }
 
-        .entry .bullet-list {
-            margin-top: 0.16rem;
+        .edu-degree,
+        .entry-sub {
+            font-size: 0.77rem;
+            color: #333333;
+            margin-top: 0.08rem;
         }
 
-        .plain-item {
+        .entry-tech {
+            font-size: 0.75rem;
+            font-style: italic;
+            color: #333333;
+            margin-top: 0.06rem;
+        }
+
+        .skills-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 0.24rem;
             font-size: 0.79rem;
-            font-weight: 700;
-            color: #0a0a0a;
-            line-height: 1.45;
-            margin-top: 0.34rem;
+            color: var(--ink-soft);
+        }
+
+        .skills-lines strong {
+            color: #000000;
+        }
+
+        .entry {
+            margin-bottom: 0.56rem;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .bullet-list {
+            list-style: disc;
+            margin: 0.2rem 0 0 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.16rem;
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+            line-height: 1.42;
         }
 
         .interests-text {
-            font-size: 0.78rem;
+            font-size: 0.79rem;
             color: var(--ink-soft);
-            line-height: 1.45;
         }
 
         @media (max-width: 680px) {
@@ -227,14 +235,11 @@
                 padding: 1.75rem 1.25rem;
                 min-height: auto;
             }
-            .resume-header h1 {
-                font-size: 1.55rem;
-            }
         }
 
         @page {
             size: A4 portrait;
-            margin: 12mm 14mm;
+            margin: 11mm 13mm;
         }
 
         @media print {
@@ -251,10 +256,6 @@
                 padding: 0;
                 box-shadow: none;
             }
-            .entry-title a,
-            .resume-contact a {
-                border-bottom: none;
-            }
         }
     </style>
 </head>
@@ -262,14 +263,16 @@
 <body>
     <div class="toolbar">
         <a href="index.html#resume" class="toolbar-btn">← Back to Portfolio</a>
-        <button type="button" class="toolbar-btn toolbar-btn-primary" onclick="window.print()">Print / Save PDF</button>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="assets/Nikhil_Aryan_Resume.pdf" target="_blank" rel="noopener noreferrer" class="toolbar-btn">Open Uploaded PDF ↗</a>
+            <button type="button" class="toolbar-btn toolbar-btn-primary" onclick="window.print()">Print / Save PDF</button>
+        </div>
     </div>
 
     <article class="resume-sheet">
-        <!-- HEADER -->
         <header class="resume-header">
-            <h1>NIKHIL ARYAN</h1>
-            <p class="resume-subtitle">COMPUTER SCIENCE UNDERGRADUATE / DEVELOPER</p>
+            <h1>Nikhil Aryan</h1>
+            <p class="resume-subtitle">Computer Science Undergraduate | Software Developer</p>
             <p class="resume-contact">
                 <a href="mailto:nikhilaryan6115@gmail.com">nikhilaryan6115@gmail.com</a>
                 <span class="sep">|</span>
@@ -278,132 +281,162 @@
                 <span class="sep">|</span>
                 <a href="https://www.linkedin.com/in/nikhil-aryan-3ab8a7414/" target="_blank"
                     rel="noopener noreferrer">linkedin.com/in/nikhil-aryan-3ab8a7414</a>
-                <span class="sep">|</span>
-                <span>Bengaluru, Karnataka, India</span>
             </p>
         </header>
 
-        <!-- PROFESSIONAL SUMMARY -->
         <section class="section">
             <h2>Professional Summary</h2>
             <p class="summary-text">
-                Computer Science student who builds modern applications, solves complex problems, and optimizes
-                performance. Focused on terminal scripting and turning logic into functional code.
+                Computer Science undergraduate who builds modern applications, solves complex problems, and optimizes
+                performance. Focused on backend architecture, terminal scripting, and turning logic into functional
+                code.
             </p>
         </section>
 
-        <!-- TECHNICAL SKILLS -->
         <section class="section">
-            <h2>Technical Skills</h2>
-            <ul class="bullet-list">
-                <li><strong>Languages:</strong> Python, HTML &amp; CSS</li>
-                <li><strong>Frameworks &amp; Libraries:</strong> React, FastAPI, Tailwind CSS, pandas, scikit-learn, scipy</li>
-                <li><strong>Tools &amp; Technologies:</strong> Git &amp; GitHub, GitHub Actions, Git Hooks, Chrome Manifest V3, Web NFC</li>
-            </ul>
+            <h2>Education</h2>
+            <div class="edu-row">
+                <span class="edu-school">Newton School of Technology, S-VYASA University</span>
+                <span class="edu-date">Expected Graduation: 2030</span>
+            </div>
+            <p class="edu-degree">Bachelor of Technology (B.Tech)</p>
         </section>
 
-        <!-- PROJECTS -->
+        <section class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-lines">
+                <p><strong>Programming Language:</strong> Python</p>
+                <p><strong>Frontend Development:</strong> HTML, CSS, React</p>
+                <p><strong>Backend Development:</strong> FastAPI</p>
+                <p><strong>Developer Tools and Technologies:</strong> Git, GitHub, GitHub Actions, Git Hooks, Chrome Extension Manifest V3, Web NFC</p>
+            </div>
+        </section>
+
         <section class="section">
             <h2>Projects</h2>
 
             <div class="entry">
                 <p class="entry-title">
-                    <a href="https://healthvault-acbh.vercel.app/" target="_blank" rel="noopener noreferrer">HealthVault:
-                        Personal Health Intelligence</a>
-                    <span class="entry-meta">| React, TypeScript, FastAPI, Web NFC</span>
+                    <a href="https://healthvault-acbh.vercel.app/" target="_blank" rel="noopener noreferrer">HealthVault
+                        — Personal Health Intelligence Platform</a>
                 </p>
+                <p class="entry-tech">Technologies: React, FastAPI, Web NFC</p>
                 <ul class="bullet-list">
-                    <li>Built a privacy-first medication management platform with NFC dose logging, predictive stock
-                        depletion, routine analytics, and caregiver escalation.</li>
-                    <li>Protected user data with AES-GCM encrypted backups.</li>
+                    <li>Built a privacy-first medication management platform with NFC-based one-tap dose logging.</li>
+                    <li>Implemented predictive medication stock depletion alerts, routine analytics, and caregiver
+                        escalation.</li>
+                    <li>Designed encrypted backup functionality using AES-GCM.</li>
                 </ul>
             </div>
 
             <div class="entry">
                 <p class="entry-title">
                     <a href="https://ai-code-review-assistant-lovat.vercel.app/manager" target="_blank"
-                        rel="noopener noreferrer">RevAI: Code Review Assistant</a>
-                    <span class="entry-meta">| React, TypeScript, Tailwind CSS, Qwen2.5-Coder 7B</span>
+                        rel="noopener noreferrer">RevAI — AI Code Review Assistant</a>
                 </p>
+                <p class="entry-tech">Technologies: React, Qwen2.5-Coder 7B</p>
                 <ul class="bullet-list">
-                    <li>Built an AI assistant that pre-reviews pull requests for security vulnerabilities and
-                        performance bottlenecks, scores risk, and proposes unified-diff fixes.</li>
-                    <li>Designed separate Manager and Developer views.</li>
+                    <li>Developed an AI-powered code review assistant that identifies potential security vulnerabilities
+                        and performance bottlenecks.</li>
+                    <li>Designed risk assessment and unified-diff-based code fix suggestions.</li>
+                    <li>Created separate Manager and Developer interfaces.</li>
                 </ul>
             </div>
 
             <div class="entry">
                 <p class="entry-title">
                     <a href="https://github.com/nikhilaryan6115-design/whackflow" target="_blank"
-                        rel="noopener noreferrer">WHACKFLOW: Repository Intelligence</a>
-                    <span class="entry-meta">| Chrome Manifest V3, FastAPI, Git Hooks, GitHub Actions</span>
+                        rel="noopener noreferrer">WHACKFLOW — Intelligent Repository Classification</a>
                 </p>
+                <p class="entry-tech">Technologies: Chrome Extension Manifest V3, Python, FastAPI, Git Hooks, GitHub Actions</p>
                 <ul class="bullet-list">
-                    <li>Built a Chrome side-panel tool backed by a FastAPI engine (multi-provider AI with rule-based
-                        fallback), a Git hook CLI, and a GitHub Action for staged-diff commit intelligence and grounded
-                        README generation.</li>
+                    <li>Built a Chrome side-panel tool for intelligent Git commit classification and personalized README
+                        generation.</li>
+                    <li>Developed a Python-based intelligence engine with AI-assisted classification and rule-based
+                        fallback.</li>
+                    <li>Integrated Git hooks and GitHub Actions for repository workflow automation.</li>
                 </ul>
             </div>
 
             <div class="entry">
-                <p class="entry-title">
-                    SupeRR Selector: Cricket Pressure Analytics
-                    <span class="entry-meta">| Python, pandas, scikit-learn, scipy</span>
-                </p>
+                <p class="entry-title">SupeRR Selector — Cricket Pressure Analytics</p>
+                <p class="entry-tech">Technologies: Python, Data Science, NumPy</p>
                 <ul class="bullet-list">
-                    <li>Built a pipeline for Rajasthan Royals SupeRR Selector Season 2 (IPL and T20I, 2022 onward):
-                        out-of-fold win probability for ball-by-ball leverage, and player scoring from blended Win
-                        Probability Added and ridge role-adjusted expectations.</li>
-                    <li>Validated on a chronological holdout and ranked the top 10 batters and bowlers under pressure
-                        with bootstrap confidence tiers.</li>
+                    <li>Developed a cricket analytics pipeline for Rajasthan Royals SupeRR Selector Season 2, evaluating
+                        IPL and T20I player performance under pressure.</li>
+                    <li>Implemented ball-by-ball pressure evaluation, win-probability-based leverage, and player
+                        performance scoring.</li>
+                    <li>Used chronological validation and statistical confidence analysis to rank top-performing batters
+                        and bowlers under pressure.</li>
                 </ul>
             </div>
         </section>
 
-        <!-- ACHIEVEMENTS & HACKATHONS -->
         <section class="section">
             <h2>Achievements &amp; Hackathons</h2>
 
             <div class="entry">
-                <p class="entry-title">Startup Wars — Idea Submission (Team Jugaad.exe) — Rank 5 (Shortlisted) | Score: 7 · Dec 2026</p>
+                <div class="entry-head">
+                    <span class="entry-title">Startup Wars — Idea Submission</span>
+                    <span class="entry-date">December 2026</span>
+                </div>
+                <p class="entry-sub">Team Jugaad.exe</p>
                 <ul class="bullet-list">
-                    <li>Developed and presented an innovative startup idea and implementation roadmap under high-stakes
-                        competitive evaluation.</li>
+                    <li>Shortlisted at Rank 5 with a score of 7.</li>
+                    <li>Participated in the submission round.</li>
                 </ul>
             </div>
 
-            <p class="plain-item">Top 25 — Rajasthan Royals SupeRR Selector (Season 2)</p>
-            <p class="plain-item">5th Place — Hacktober</p>
-            <p class="plain-item">11th Place — RIT wHACKiest Hackathon</p>
+            <div class="entry">
+                <p class="entry-title">Rajasthan Royals SupeRR Selector — Season 2</p>
+                <ul class="bullet-list">
+                    <li>Achieved Top 25 placement.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <p class="entry-title">Hacktober</p>
+                <ul class="bullet-list">
+                    <li>Secured 5th place.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <p class="entry-title">RIT wHACKiest Hackathon</p>
+                <ul class="bullet-list">
+                    <li>Secured 11th place.</li>
+                </ul>
+            </div>
         </section>
 
-        <!-- EXPERIENCE & LEADERSHIP -->
         <section class="section">
             <h2>Experience &amp; Leadership</h2>
 
             <div class="entry">
-                <p class="entry-title">Organizing Committee, HackBriven: Build Bengaluru 2.0</p>
+                <p class="entry-title">Organizing Committee — HackBriven: Build Bengaluru 2.0</p>
                 <ul class="bullet-list">
-                    <li>Helped run a 24-hour offline hackathon.</li>
+                    <li>Helped organize and execute a 24-hour offline hackathon.</li>
                 </ul>
             </div>
 
             <div class="entry">
-                <p class="entry-title">Organizing Committee, Go For Gold Winter Camp 2026</p>
+                <p class="entry-title">Organizing Committee — Go For Gold Winter Camp 2026</p>
                 <ul class="bullet-list">
-                    <li>Managed outreach, event execution, operations, and hospitality.</li>
+                    <li>Contributed to outreach, event execution, operations, and hospitality.</li>
                 </ul>
             </div>
 
             <div class="entry">
-                <p class="entry-title">Startup Pitch, Mercedes-Benz R&amp;D India (MBRDI) Climate Tech Launchpad</p>
+                <p class="entry-title">Startup Pitch — Mercedes-Benz R&amp;D India (MBRDI) Climate Tech Launchpad</p>
+                <ul class="bullet-list">
+                    <li>Participated in startup pitching experience.</li>
+                </ul>
             </div>
         </section>
 
-        <!-- INTERESTS -->
         <section class="section">
             <h2>Interests</h2>
-            <p class="interests-text">Formula 1, Cricket, Music &amp; Audio, Tech Research</p>
+            <p class="interests-text">Formula 1 &nbsp;|&nbsp; Cricket &nbsp;|&nbsp; Music and Audio &nbsp;|&nbsp; Technology Research</p>
         </section>
     </article>
 </body>

@@ -563,8 +563,8 @@
 
     function openModal() {
         lastFocus = document.activeElement;
-        if (frame.getAttribute("src") !== "resume.html") {
-            frame.setAttribute("src", "resume.html");
+        if (frame.getAttribute("src") !== "assets/Nikhil_Aryan_Resume.pdf") {
+            frame.setAttribute("src", "assets/Nikhil_Aryan_Resume.pdf");
         }
         modal.hidden = false;
         document.body.classList.add("modal-open");
