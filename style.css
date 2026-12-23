@@ -515,17 +515,12 @@ body {
 }
 
 /* CATEGORIZED SKILLS */
-.skills-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.6rem;
+#skills {
+    position: relative;
 }
 
-.skills-header h2 {
-    margin-bottom: 0;
+#skills h2 {
+    margin-bottom: 0.45rem;
 }
 
 .skills-hint {
@@ -534,38 +529,79 @@ body {
     margin-bottom: 1.5rem;
 }
 
-.skill-filter-bar {
+/* MINIMAL INLINE SKILL POPOVER */
+.skill-popover {
+    position: absolute;
+    z-index: 60;
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.45rem 0.85rem;
-    background: rgba(255, 24, 1, 0.08);
-    border: 1px solid rgba(255, 24, 1, 0.35);
+    gap: 0.5rem;
+    max-width: min(320px, calc(100% - 2rem));
+    padding: 0.48rem 0.8rem;
+    background: #0d0f15;
+    border: 1px solid rgba(255, 24, 1, 0.55);
     border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 24, 1, 0.16);
+    font-size: 0.78rem;
+    line-height: 1.35;
     color: var(--text-main);
+    pointer-events: auto;
+    animation: skillPopoverIn 0.14s ease-out;
 }
 
-.skill-filter-bar[hidden] {
+.skill-popover[hidden] {
     display: none;
 }
 
-.skill-reset-btn {
-    background: transparent;
-    border: 1px solid rgba(255, 24, 1, 0.55);
-    color: var(--primary-red);
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 0.2rem 0.55rem;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+.skill-popover::after {
+    content: "";
+    position: absolute;
+    left: var(--arrow-left, 50%);
+    width: 8px;
+    height: 8px;
+    background: #0d0f15;
+    border-right: 1px solid rgba(255, 24, 1, 0.55);
+    border-bottom: 1px solid rgba(255, 24, 1, 0.55);
+    transform: translateX(-50%) rotate(45deg);
 }
 
-.skill-reset-btn:hover {
-    background: var(--primary-red);
-    color: #fff;
+.skill-popover[data-placement="top"]::after {
+    bottom: -5px;
+}
+
+.skill-popover[data-placement="bottom"]::after {
+    top: -5px;
+    transform: translateX(-50%) rotate(225deg);
+}
+
+.skill-popover-label {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--primary-red);
+    white-space: nowrap;
+}
+
+.skill-popover-projects {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.skill-popover-muted {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+@keyframes skillPopoverIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .skills-grid {
@@ -625,18 +661,6 @@ body {
     border-color: var(--primary-red);
     color: #fff;
     box-shadow: 0 0 12px rgba(255, 24, 1, 0.28);
-}
-
-/* PROJECT FILTER STATES (triggered by #skills chips) */
-.project-card.is-match {
-    border-color: var(--primary-red);
-    box-shadow: 0 0 0 1px rgba(255, 24, 1, 0.35), 0 16px 38px rgba(255, 24, 1, 0.12);
-}
-
-.project-card.is-dimmed,
-.project-card.reveal-item.is-revealed.is-dimmed {
-    opacity: 0.32;
-    filter: saturate(0.45);
 }
 
 .metric-placeholder {
@@ -1481,7 +1505,8 @@ footer a:hover {
     .f1-car,
     .typewriter-text::after,
     .preview-live i,
-    .status-dot {
+    .status-dot,
+    .skill-popover {
         animation: none !important;
     }
     .hero-reveal-canvas {

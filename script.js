@@ -380,80 +380,147 @@
 })();
 
 /* ==========================================
-   2. INTERACTIVE SKILL CHIPS -> PROJECT HIGHLIGHT
+   2. INTERACTIVE SKILL CHIPS -> INLINE POPOVER
    ========================================== */
 (() => {
     "use strict";
+    const skillsSection = document.getElementById("skills");
     const chips = document.querySelectorAll(".skill-chip");
     const cards = document.querySelectorAll("#projects .project-card");
-    const filterBar = document.getElementById("skill-filter-bar");
-    const filterStatus = document.getElementById("skill-filter-status");
-    const resetBtn = document.getElementById("skill-filter-reset");
-    const projectsSection = document.getElementById("projects");
+    const popover = document.getElementById("skill-popover");
 
-    if (!chips.length || !cards.length) return;
+    if (!skillsSection || !chips.length || !popover) return;
 
-    let activeSkill = null;
-
-    function clearFilter() {
-        activeSkill = null;
-        chips.forEach((chip) => {
-            chip.classList.remove("is-active");
-            chip.setAttribute("aria-pressed", "false");
-        });
-        cards.forEach((card) => {
-            card.classList.remove("is-match", "is-dimmed");
-        });
-        if (filterBar) {
-            filterBar.hidden = true;
-        }
-    }
-
-    function applyFilter(skill, label, shouldScroll) {
-        activeSkill = skill;
-        let matches = 0;
-
-        chips.forEach((chip) => {
-            const isSelected = chip.dataset.skill === skill;
-            chip.classList.toggle("is-active", isSelected);
-            chip.setAttribute("aria-pressed", String(isSelected));
-        });
-
-        cards.forEach((card) => {
-            const list = (card.dataset.skills || "").split(",").map((s) => s.trim()).filter(Boolean);
-            const isMatch = list.includes(skill);
-            if (isMatch) matches += 1;
-            card.classList.toggle("is-match", isMatch);
-            card.classList.toggle("is-dimmed", !isMatch);
-        });
-
-        if (filterBar && filterStatus) {
-            filterBar.hidden = false;
-            filterStatus.textContent = matches > 0
-                ? `${matches} project${matches === 1 ? "" : "s"} using ${label}`
-                : `No project card tagged with ${label} yet`;
-        }
-
-        if (shouldScroll && matches > 0 && projectsSection) {
-            projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    }
-
-    chips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-            const skill = chip.dataset.skill;
-            if (!skill) return;
-            if (activeSkill === skill) {
-                clearFilter();
-            } else {
-                applyFilter(skill, chip.textContent.trim(), true);
+    // Build project lookup from live #projects card data-skills attributes
+    const projectMap = new Map();
+    cards.forEach((card) => {
+        const heading = card.querySelector("h3");
+        const shortName = heading ? heading.textContent.split("—")[0].trim() : "";
+        if (!shortName) return;
+        const list = (card.dataset.skills || "").split(",").map((s) => s.trim()).filter(Boolean);
+        list.forEach((skill) => {
+            if (!projectMap.has(skill)) projectMap.set(skill, []);
+            if (!projectMap.get(skill).includes(shortName)) {
+                projectMap.get(skill).push(shortName);
             }
         });
     });
 
-    if (resetBtn) {
-        resetBtn.addEventListener("click", clearFilter);
+    // Extra truthful mapping for foundational skills without a project card
+    const FALLBACK_LABELS = {
+        "html-css": "Portfolio",
+    };
+
+    let activeChip = null;
+
+    function closePopover() {
+        if (activeChip) {
+            activeChip.classList.remove("is-active");
+            activeChip.setAttribute("aria-pressed", "false");
+            activeChip.removeAttribute("aria-describedby");
+            activeChip = null;
+        }
+        popover.hidden = true;
     }
+
+    function positionPopover(chip) {
+        const sectionRect = skillsSection.getBoundingClientRect();
+        const chipRect = chip.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const pad = 12;
+
+        const chipCenterX = chipRect.left - sectionRect.left + chipRect.width / 2;
+        let left = chipCenterX - popRect.width / 2;
+        left = Math.max(pad, Math.min(sectionRect.width - popRect.width - pad, left));
+
+        // Prefer placing above the pill; flip below if too close to section top
+        const spaceAbove = chipRect.top - sectionRect.top;
+        let top;
+        if (spaceAbove >= popRect.height + 14) {
+            top = spaceAbove - popRect.height - 10;
+            popover.dataset.placement = "top";
+        } else {
+            top = chipRect.bottom - sectionRect.top + 10;
+            popover.dataset.placement = "bottom";
+        }
+
+        const arrowLeft = Math.max(14, Math.min(popRect.width - 14, chipCenterX - left));
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+        popover.style.setProperty("--arrow-left", `${arrowLeft}px`);
+    }
+
+    function openPopover(chip) {
+        const skill = chip.dataset.skill;
+        if (!skill) return;
+
+        if (activeChip && activeChip !== chip) {
+            activeChip.classList.remove("is-active");
+            activeChip.setAttribute("aria-pressed", "false");
+            activeChip.removeAttribute("aria-describedby");
+        }
+
+        activeChip = chip;
+        chip.classList.add("is-active");
+        chip.setAttribute("aria-pressed", "true");
+        chip.setAttribute("aria-describedby", "skill-popover");
+
+        const matches = projectMap.get(skill) || [];
+        popover.innerHTML = "";
+
+        const labelEl = document.createElement("span");
+        labelEl.className = "skill-popover-label";
+        labelEl.textContent = "Used in";
+
+        const valueEl = document.createElement("span");
+        if (matches.length > 0) {
+            valueEl.className = "skill-popover-projects";
+            valueEl.textContent = matches.join(" · ");
+        } else if (FALLBACK_LABELS[skill]) {
+            valueEl.className = "skill-popover-projects";
+            valueEl.textContent = FALLBACK_LABELS[skill];
+        } else {
+            valueEl.className = "skill-popover-muted";
+            valueEl.textContent = "Core skill";
+        }
+
+        popover.appendChild(labelEl);
+        popover.appendChild(valueEl);
+        popover.hidden = false;
+        positionPopover(chip);
+    }
+
+    chips.forEach((chip) => {
+        chip.addEventListener("click", (event) => {
+            event.stopPropagation();
+            if (activeChip === chip) {
+                closePopover();
+            } else {
+                openPopover(chip);
+            }
+        });
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!activeChip) return;
+        if (popover.contains(event.target)) return;
+        if (event.target.closest(".skill-chip")) return;
+        closePopover();
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && activeChip) {
+            closePopover();
+        }
+    });
+
+    window.addEventListener(
+        "resize",
+        () => {
+            if (activeChip) positionPopover(activeChip);
+        },
+        { passive: true }
+    );
 })();
 
 /* ==========================================
